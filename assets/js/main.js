@@ -87,7 +87,8 @@
   nodes.forEach(function (n) { EN[n.dataset.i18n] = n.innerHTML; });
 
   var langBtn = document.getElementById('lang-toggle');
-  var lang = store.get('lang') || ((navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en');
+  // English by default; a language the visitor chose before wins.
+  var lang = store.get('lang') || 'en';
 
   function applyLang(l) {
     lang = l;
