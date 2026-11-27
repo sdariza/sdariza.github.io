@@ -1,0 +1,111 @@
+(function () {
+  'use strict';
+
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
+  };
+
+  // ---------- Theme ----------
+  var root = document.documentElement;
+  document.getElementById('theme-toggle').addEventListener('click', function () {
+    var isDark = root.dataset.theme
+      ? root.dataset.theme === 'dark'
+      : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = isDark ? 'light' : 'dark';
+    root.dataset.theme = next;
+    store.set('theme', next);
+  });
+
+  // ---------- i18n ----------
+  var ES = {
+    'nav.about': 'Sobre mí',
+    'nav.stack': 'Stack',
+    'nav.work': 'Proyectos',
+    'nav.contact': 'Contacto',
+    'hero.hello': 'Hola, soy',
+    'hero.role': 'Ingeniero de Datos · Ingeniero de Sistemas · MSc en Ingeniería de Sistemas y Computación',
+    'hero.email': 'Escríbeme',
+    'hero.based': 'Desde Colombia',
+    'hero.open': 'Abierto a oportunidades internacionales',
+    'about.title': 'Sobre mí',
+    'about.p1': 'Soy Ingeniero de Datos en <strong>Efigas Gas Natural</strong>, donde lidero la migración de un Data Warehouse empresarial de Azure Synapse a un Lakehouse en Databricks.',
+    'about.p2': 'Diseño pipelines ETL/ELT en PySpark para datos operativos de alto volumen y me importan mucho la calidad, la trazabilidad y la observabilidad de los datos. También soy docente de Compiladores, Programación Orientada a Objetos y Estructuras de Datos.',
+    'about.loves': 'Me gusta: código limpio · pipelines reproducibles · buena documentación.',
+    'focus.title': 'En qué estoy',
+    'focus.1': 'Migración de un DWH empresarial (Azure Synapse → Databricks Lakehouse)',
+    'focus.2': 'Diseño de pipelines ETL/ELT en PySpark para datos operativos de alto volumen',
+    'focus.3': 'Calidad de datos, trazabilidad y observabilidad de pipelines',
+    'learning.title': 'Aprendiendo',
+    'stack.title': 'Stack tecnológico',
+    'stack.lang': 'Lenguajes',
+    'stack.cloud': 'Nube e infraestructura',
+    'stack.db': 'Bases de datos',
+    'stack.ml': 'ML y visualización',
+    'certs.title': 'Certificaciones',
+    'repos.title': 'Proyectos open source',
+    'repos.nifi': 'Apache NiFi en contenedores.',
+    'repos.dbx': 'Infraestructura como código para Databricks.',
+    'repos.gha': 'GitHub Actions con contenedores Docker.',
+    'repos.tyba': 'Prueba técnica de ingeniería de datos.',
+    'repos.wx': 'Pronóstico con CNN + asimilación de datos sobre Reanalysis II.',
+    'repos.all': 'Todos los repositorios ↗',
+    'quote': '“Construye pipelines en los que confiarías para leer tu propia nómina.”',
+    'contact.p': '¿Quieres hablar de plataformas de datos, migraciones a Lakehouse o de una oportunidad? Me encantará saber de ti.',
+    'footer': 'Publicado en GitHub Pages'
+  };
+
+  var TYPED = {
+    en: ['Building reliable data pipelines at scale', 'PySpark · Databricks · Lakehouse · Azure', 'Turning raw data into trustworthy insights'],
+    es: ['Construyendo pipelines de datos confiables a escala', 'PySpark · Databricks · Lakehouse · Azure', 'Convirtiendo datos crudos en información confiable']
+  };
+
+  var nodes = document.querySelectorAll('[data-i18n]');
+  var EN = {};
+  nodes.forEach(function (n) { EN[n.dataset.i18n] = n.innerHTML; });
+
+  var langBtn = document.getElementById('lang-toggle');
+  var lang = store.get('lang') || ((navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en');
+
+  function applyLang(l) {
+    lang = l;
+    var dict = l === 'es' ? ES : EN;
+    nodes.forEach(function (n) {
+      var v = dict[n.dataset.i18n];
+      if (v != null) n.innerHTML = v;
+    });
+    root.lang = l;
+    langBtn.textContent = l === 'es' ? 'EN' : 'ES';
+    restartTyping();
+  }
+
+  langBtn.addEventListener('click', function () {
+    var next = lang === 'es' ? 'en' : 'es';
+    store.set('lang', next);
+    applyLang(next);
+  });
+
+  // ---------- Typing effect ----------
+  var typedEl = document.getElementById('typed');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var timer = null;
+
+  function restartTyping() {
+    clearTimeout(timer);
+    var lines = TYPED[lang];
+    if (reduce) { typedEl.textContent = lines[0]; return; }
+    var li = 0, ci = 0, deleting = false;
+    (function tick() {
+      var line = lines[li];
+      ci += deleting ? -1 : 1;
+      typedEl.textContent = line.slice(0, ci);
+      var delay = deleting ? 28 : 55;
+      if (!deleting && ci === line.length) { deleting = true; delay = 1800; }
+      else if (deleting && ci === 0) { deleting = false; li = (li + 1) % lines.length; delay = 400; }
+      timer = setTimeout(tick, delay);
+    })();
+  }
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+  applyLang(lang);
+})();
