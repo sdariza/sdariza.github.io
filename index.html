@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sebastian Ariza · Data Engineer</title>
-  <meta name="description" content="Sebastian David Ariza Coll — Data Engineer building reliable data pipelines with PySpark, Databricks and Azure. Based in Colombia.">
+  <meta name="description" content="Sebastian David Ariza Coll — Data Engineer building reliable data pipelines with PySpark, Databricks and Azure, and running numerical weather forecasts (WRF) for the Colombian Caribbean. Based in Colombia.">
   <meta name="author" content="Sebastian David Ariza Coll">
   <meta property="og:title" content="Sebastian Ariza · Data Engineer">
   <meta property="og:description" content="Building reliable data pipelines at scale — PySpark · Databricks · Lakehouse · Azure.">
@@ -27,7 +27,7 @@
       <a class="nav__brand" href="#top">sdariza<span>.</span></a>
       <nav class="nav__links" aria-label="Main">
         <a href="#about" data-i18n="nav.about">About</a>
-        <a href="#forecast" data-i18n="nav.forecast">Forecast</a>
+        <a href="#forecast" data-i18n="nav.forecast">Weather</a>
         <a href="#stack" data-i18n="nav.stack">Stack</a>
         <a href="#work" data-i18n="nav.work">Projects</a>
         <a href="#contact" data-i18n="nav.contact">Contact</a>
@@ -58,6 +58,7 @@
         </div>
         <ul class="badges">
           <li>📍 <span data-i18n="hero.based">Based in Colombia</span></li>
+          <li>🌦️ <span data-i18n="hero.wx">Weather modeling · WRF</span></li>
           <li>🌎 <span data-i18n="hero.open">Open to international opportunities</span></li>
         </ul>
       </div>
@@ -70,6 +71,7 @@
         <div class="card">
           <p data-i18n="about.p1">I'm a Data Engineer at <strong>Efigas Gas Natural</strong>, where I lead the migration of an enterprise Data Warehouse from Azure Synapse to a Databricks Lakehouse.</p>
           <p data-i18n="about.p2">I design PySpark ETL/ELT pipelines for high-volume operational data and care deeply about data quality, traceability and observability. I also lecture on Compilers, Object-Oriented Programming and Data Structures.</p>
+          <p data-i18n="about.p3">My other passion is the atmosphere: I apply the same engineering to weather forecasting — deep-learning models with data assimilation, meteorological data pipelines, and a WRF forecast for the Colombian Caribbean that runs by itself every day.</p>
           <p class="muted" data-i18n="about.loves">Loves: clean code · reproducible pipelines · good documentation.</p>
         </div>
         <div class="card">
@@ -78,6 +80,7 @@
             <li data-i18n="focus.1">Migrating an enterprise DWH (Azure Synapse → Databricks Lakehouse)</li>
             <li data-i18n="focus.2">Designing PySpark ETL/ELT pipelines for high-volume operational data</li>
             <li data-i18n="focus.3">Data quality, traceability and pipeline observability</li>
+            <li data-i18n="focus.4">Regional weather modeling with WRF over the Colombian Caribbean</li>
           </ul>
           <h3 class="card__title" data-i18n="learning.title">Currently learning</h3>
           <div class="tags"><span>GCP</span><span>Advanced Spark Optimization</span><span>Data Contracts</span></div>
@@ -87,10 +90,33 @@
 
     <!-- FORECAST -->
     <section id="forecast" class="section container">
-      <h2 class="section__title" data-i18n="fc.title">Daily WRF forecast</h2>
+      <h2 class="section__title" data-i18n="wx.title">Weather forecasting</h2>
+      <p class="section__lead" data-i18n="wx.lead">Where data engineering meets meteorology: from global model data to a forecast anyone can explore.</p>
+      <div class="grid grid--3 wx">
+        <article class="card wx__item">
+          <span class="wx__tag" data-i18n="wx.1.tag">Operational</span>
+          <h3 class="card__title" data-i18n="wx.1.t">Daily WRF forecast</h3>
+          <p data-i18n="wx.1.d">GFS 0.25° → WPS → WRF (15 km, 48 h) → interactive map. Compiled once, cached and run every day on free GitHub Actions runners.</p>
+          <a class="wx__link" href="https://github.com/sdariza/WRF" target="_blank" rel="noopener" data-i18n="wx.code">View code ↗</a>
+        </article>
+        <article class="card wx__item">
+          <span class="wx__tag" data-i18n="wx.2.tag">Research</span>
+          <h3 class="card__title" data-i18n="wx.2.t">Deep learning + data assimilation</h3>
+          <p data-i18n="wx.2.d">CNNs that forecast air temperature and wind on NCEP/NCAR Reanalysis II, tuned with Optuna and combined with an Ensemble Kalman Filter (EnKF).</p>
+          <a class="wx__link" href="https://github.com/sdariza/Weather-Forecasting-Reanalysis-II-CNN-DA" target="_blank" rel="noopener" data-i18n="wx.code">View code ↗</a>
+        </article>
+        <article class="card wx__item">
+          <span class="wx__tag" data-i18n="wx.3.tag">Data engineering</span>
+          <h3 class="card__title" data-i18n="wx.3.t">Meteorological data at scale</h3>
+          <p data-i18n="wx.3.d">NCAR FNL GRIB2 data ingested into Delta Lake and rendered as an H3-based 3D globe with PyDeck, plus WRF hindcasts of El Niño episodes over the Caribbean.</p>
+        </article>
+      </div>
       <div class="card forecast">
         <div class="forecast__head">
-          <p data-i18n="fc.desc">48-hour forecast for the Colombian Caribbean, run every day with the WRF model (15 km) on GFS 0.25° data, fully automated with GitHub Actions. Experimental — not an official forecast.</p>
+          <div>
+            <h3 class="card__title" data-i18n="fc.title">Today's WRF forecast</h3>
+            <p data-i18n="fc.desc">48-hour forecast for the Colombian Caribbean, run every day with the WRF model (15 km) on GFS 0.25° data, fully automated with GitHub Actions. Experimental — not an official forecast.</p>
+          </div>
           <a class="btn" href="https://sdariza.github.io/WRF/pronostico/" target="_blank" rel="noopener" data-i18n="fc.open">Open full screen ↗</a>
         </div>
         <div class="forecast__frame" id="forecast-frame">
@@ -123,7 +149,11 @@
           <h3 class="card__title" data-i18n="stack.ml">ML &amp; Visualization</h3>
           <div class="tags"><span>PyTorch</span><span>TensorFlow</span><span>Power BI</span><span>React</span></div>
         </div>
-        <div class="card card--accent">
+        <div class="card">
+          <h3 class="card__title" data-i18n="stack.wx">Weather &amp; Climate</h3>
+          <div class="tags"><span>WRF</span><span>WPS</span><span>GFS / FNL</span><span>GRIB2</span><span>NetCDF</span><span>xarray</span><span>EnKF</span><span>MPI</span></div>
+        </div>
+        <div class="card card--accent card--wide">
           <h3 class="card__title" data-i18n="certs.title">Certifications</h3>
           <ul class="list list--links">
             <li><a href="https://credentials.databricks.com/def8ce65-06f1-44a9-8c76-0500d10de60a" target="_blank" rel="noopener">Databricks Certified Data Engineer Associate ↗</a></li>
@@ -137,6 +167,16 @@
     <section id="work" class="section container">
       <h2 class="section__title" data-i18n="repos.title">Open-source projects</h2>
       <div class="grid grid--3">
+        <a class="card repo" href="https://github.com/sdariza/WRF" target="_blank" rel="noopener">
+          <span class="repo__name mono">WRF</span>
+          <span class="muted" data-i18n="repos.wrf">Daily WRF forecast for the Colombian Caribbean, automated with GitHub Actions.</span>
+          <span class="repo__lang"><i style="--c:#89e051"></i>Shell · Python</span>
+        </a>
+        <a class="card repo" href="https://github.com/sdariza/Weather-Forecasting-Reanalysis-II-CNN-DA" target="_blank" rel="noopener">
+          <span class="repo__name mono">Weather-Forecasting-…-CNN-DA</span>
+          <span class="muted" data-i18n="repos.wx">CNN forecasting + data assimilation on Reanalysis II.</span>
+          <span class="repo__lang"><i style="--c:#3572a5"></i>Python</span>
+        </a>
         <a class="card repo" href="https://github.com/sdariza/Apache-NiFi" target="_blank" rel="noopener">
           <span class="repo__name mono">Apache-NiFi</span>
           <span class="muted" data-i18n="repos.nifi">Containerized Apache NiFi setup.</span>
@@ -157,15 +197,8 @@
           <span class="muted" data-i18n="repos.tyba">Data engineering technical assignment.</span>
           <span class="repo__lang"><i style="--c:#da5b0b"></i>Jupyter Notebook</span>
         </a>
-        <a class="card repo" href="https://github.com/sdariza/Weather-Forecasting-Reanalysis-II-CNN-DA" target="_blank" rel="noopener">
-          <span class="repo__name mono">Weather-Forecasting-…-CNN-DA</span>
-          <span class="muted" data-i18n="repos.wx">CNN forecasting + data assimilation on Reanalysis II.</span>
-          <span class="repo__lang"><i style="--c:#3572a5"></i>Python</span>
-        </a>
-        <a class="card repo repo--more" href="https://github.com/sdariza?tab=repositories" target="_blank" rel="noopener">
-          <span class="repo__name" data-i18n="repos.all">All repositories ↗</span>
-        </a>
       </div>
+      <p class="repos__all"><a href="https://github.com/sdariza?tab=repositories" target="_blank" rel="noopener" data-i18n="repos.all">All repositories ↗</a></p>
     </section>
 
     <!-- CONTACT -->
