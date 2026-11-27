@@ -133,26 +133,40 @@
   // Only embed the map once it exists; until then a placeholder is shown.
   // The map is loaded lazily when the section gets close to the screen.
   var FORECAST_URL = 'https://sdariza.github.io/WRF/pronostico/';
+  // The map plays by itself (in a loop) while it is on screen and pauses when the
+  // visitor scrolls away. If the visitor pauses it, it stays paused.
   var frameBox = document.getElementById('forecast-frame');
+  var iframe = null, mapVisible = false;
+  function tellMap() {
+    if (!iframe || !iframe.contentWindow) return;
+    try { iframe.contentWindow.postMessage({ wrf: mapVisible ? 'play' : 'pause' }, location.origin); } catch (e) {}
+  }
   function loadForecast() {
     fetch(FORECAST_URL, { method: 'HEAD', cache: 'no-store' })
       .then(function (r) {
         if (!r.ok) return;
-        var iframe = document.createElement('iframe');
-        iframe.src = FORECAST_URL;
+        iframe = document.createElement('iframe');
+        iframe.src = FORECAST_URL + '?autoplay=1';
         iframe.title = 'WRF forecast map';
-        iframe.loading = 'lazy';
+        iframe.addEventListener('load', tellMap);
         frameBox.innerHTML = '';
         frameBox.appendChild(iframe);
       })
       .catch(function () { /* keep the placeholder */ });
   }
   if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting) { io.disconnect(); loadForecast(); }
+    // Load a bit before it scrolls into view...
+    var loader = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { loader.disconnect(); loadForecast(); }
     }, { rootMargin: '400px' });
-    io.observe(frameBox);
+    loader.observe(frameBox);
+    // ...but only play while at least a third of the map is visible.
+    new IntersectionObserver(function (entries) {
+      mapVisible = entries[0].isIntersecting;
+      tellMap();
+    }, { threshold: 0.35 }).observe(frameBox);
   } else {
+    mapVisible = true;
     loadForecast();
   }
 
