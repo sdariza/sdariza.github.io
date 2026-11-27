@@ -27,6 +27,7 @@
       <a class="nav__brand" href="#top">sdariza<span>.</span></a>
       <nav class="nav__links" aria-label="Main">
         <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#forecast" data-i18n="nav.forecast">Forecast</a>
         <a href="#stack" data-i18n="nav.stack">Stack</a>
         <a href="#work" data-i18n="nav.work">Projects</a>
         <a href="#contact" data-i18n="nav.contact">Contact</a>
@@ -80,6 +81,20 @@
           </ul>
           <h3 class="card__title" data-i18n="learning.title">Currently learning</h3>
           <div class="tags"><span>GCP</span><span>Advanced Spark Optimization</span><span>Data Contracts</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORECAST -->
+    <section id="forecast" class="section container">
+      <h2 class="section__title" data-i18n="fc.title">Daily WRF forecast</h2>
+      <div class="card forecast">
+        <div class="forecast__head">
+          <p data-i18n="fc.desc">48-hour forecast for the Colombian Caribbean, run every day with the WRF model (15 km) on GFS 0.25° data, fully automated with GitHub Actions. Experimental — not an official forecast.</p>
+          <a class="btn" href="https://sdariza.github.io/WRF/pronostico/" target="_blank" rel="noopener" data-i18n="fc.open">Open full screen ↗</a>
+        </div>
+        <div class="forecast__frame" id="forecast-frame">
+          <p class="forecast__empty muted" id="forecast-empty" data-i18n="fc.empty">The first forecast is being generated. Check back soon.</p>
         </div>
       </div>
     </section>

@@ -20,7 +20,12 @@
   // ---------- i18n ----------
   var ES = {
     'nav.about': 'Sobre mí',
+    'nav.forecast': 'Pronóstico',
     'nav.stack': 'Stack',
+    'fc.title': 'Pronóstico WRF diario',
+    'fc.desc': 'Pronóstico a 48 horas para el Caribe colombiano, corrido todos los días con el modelo WRF (15 km) sobre datos GFS 0.25°, automatizado con GitHub Actions. Experimental: no es un pronóstico oficial.',
+    'fc.open': 'Ver en pantalla completa ↗',
+    'fc.empty': 'El primer pronóstico se está generando. Vuelve pronto.',
     'nav.work': 'Proyectos',
     'nav.contact': 'Contacto',
     'hero.hello': 'Hola, soy',
@@ -104,6 +109,33 @@
       else if (deleting && ci === 0) { deleting = false; li = (li + 1) % lines.length; delay = 400; }
       timer = setTimeout(tick, delay);
     })();
+  }
+
+  // ---------- WRF forecast (published by the sdariza/WRF repo) ----------
+  // Only embed the map once it exists; until then a placeholder is shown.
+  // The map is loaded lazily when the section gets close to the screen.
+  var FORECAST_URL = 'https://sdariza.github.io/WRF/pronostico/';
+  var frameBox = document.getElementById('forecast-frame');
+  function loadForecast() {
+    fetch(FORECAST_URL, { method: 'HEAD', cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) return;
+        var iframe = document.createElement('iframe');
+        iframe.src = FORECAST_URL;
+        iframe.title = 'WRF forecast map';
+        iframe.loading = 'lazy';
+        frameBox.innerHTML = '';
+        frameBox.appendChild(iframe);
+      })
+      .catch(function () { /* keep the placeholder */ });
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { io.disconnect(); loadForecast(); }
+    }, { rootMargin: '400px' });
+    io.observe(frameBox);
+  } else {
+    loadForecast();
   }
 
   document.getElementById('year').textContent = new Date().getFullYear();
